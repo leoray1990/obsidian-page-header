@@ -1,0 +1,9 @@
+{
+  "id": "page-header",
+  "name": "页眉 · Page Header",
+  "version": "0.3.0",
+  "minAppVersion": "1.13.0",
+  "description": "用一行摘要或分栏资料卡展示和编辑笔记属性。可按规则选择布局、属性顺序及封面，支持正文首图。",
+  "author": "Leoray",
+  "isDesktopOnly": false
+}

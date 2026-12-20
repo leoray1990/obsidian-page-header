@@ -1,0 +1,160 @@
+/* Keep rules responsive to the actual settings pane, including desktop split views. */
+.phx-settings :is(.phx-rules, .phx-icons) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--size-4-3);
+}
+
+.phx-settings :is(.phx-rule-list, .phx-icon-list) {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.phx-settings .phx-rule-list:empty,
+.phx-settings .phx-icon-list:empty,
+.phx-settings .phx-rule-error:empty {
+  display: none;
+}
+
+.phx-settings .phx-rule {
+  padding-block: var(--size-4-2);
+  border-top: var(--border-width) solid var(--background-modifier-border);
+}
+
+.phx-settings .phx-rule-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-2);
+  font-size: var(--font-ui-small);
+}
+
+.phx-settings .phx-rule-head .checkbox-container {
+  margin-inline-end: auto;
+}
+
+.phx-settings :is(.phx-rule-head, .phx-icon-entry) .clickable-icon {
+  flex: none;
+  padding: var(--size-4-1);
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.phx-settings .phx-rule-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--size-4-2);
+  align-items: center;
+}
+
+.phx-settings .phx-rule-fields :is(input, select),
+.phx-settings .phx-rule-option :is(input, select),
+.phx-settings .phx-icon-entry input,
+.phx-settings .phx-wide .setting-item-control input[type="text"] {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.phx-settings .phx-wide .setting-item-control {
+  min-width: 0;
+  flex-basis: 48%;
+}
+
+.phx-settings .phx-wide .setting-item-description {
+  overflow-wrap: anywhere;
+}
+
+.phx-settings .phx-global-priority {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-4-2);
+}
+
+.phx-settings .phx-rule-cover summary {
+  margin-top: var(--size-4-2);
+  padding-block: var(--size-4-2);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  cursor: var(--cursor);
+}
+
+.phx-settings .phx-rule-option:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--size-4-2);
+  align-items: center;
+  margin-top: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.phx-settings .phx-icon-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-2);
+}
+
+.phx-settings .phx-icon-entry .phx-rule-error {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.phx-settings .phx-icon-select,
+.phx-icon-option {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-width: 0;
+}
+
+.phx-settings .phx-icon-select > span:first-child:not(:only-child),
+.phx-icon-option > span:first-child:not(:only-child) {
+  display: flex;
+  color: var(--text-accent);
+  --icon-size: 17px;
+}
+
+.phx-settings .phx-icon-select > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phx-settings .phx-rule-hint,
+.phx-settings .phx-rule-error {
+  margin-top: var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: var(--line-height-normal);
+}
+
+.phx-settings .phx-rule-error {
+  color: var(--text-error);
+}
+
+@container (max-width: 420px) {
+  .phx-settings .phx-rule-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .phx-settings .phx-rule-fields input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .phx-settings .phx-rule-option:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--size-4-1);
+  }
+}
+
+@media (pointer: coarse) {
+  .phx-settings :is(.phx-rule-head, .phx-icon-entry) .clickable-icon {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}

@@ -1,0 +1,52 @@
+.phx-modal .phx-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 12px;
+}
+.phx-modal .phx-draft {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+}
+.phx-modal .phx-draft .phx-dim { margin-block: 6px; }
+.phx-modal .phx-editor :is(.phx-input, .phx-item-type) {
+  font: inherit;
+  font-size: var(--font-ui-medium);
+  min-height: 34px;
+  min-width: 0;
+  max-width: 100%;
+}
+.phx-modal .phx-input { width: 100%; }
+.phx-modal textarea.phx-input {
+  resize: vertical;
+  padding: 8px;
+  line-height: 1.55;
+  max-height: 38vh;
+  overflow-wrap: anywhere;
+}
+.phx-modal .phx-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+.phx-modal .phx-item-type { flex: none; }
+.phx-modal .phx-remove {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+}
+.phx-modal .phx-clear { margin-inline-end: auto; }
+.phx-modal .phx-error { color: var(--text-error); overflow-wrap: anywhere; }
+.phx-modal .phx-error:empty { display: none; }
+@media (pointer: coarse) {
+  .phx-modal .phx-editor :is(.phx-input, .phx-item-type, button) {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .phx-modal .phx-remove { width: 44px; }
+}

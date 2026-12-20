@@ -1,0 +1,280 @@
+/* 紧邻页眉时才隐藏当前文档的原生属性。错误、源码模式、嵌入和卸载后保持原样。 */
+.markdown-preview-view.show-properties .mod-header > .phx-header[data-layout] + .metadata-container:not(.mod-error),
+.markdown-source-view.is-live-preview.show-properties .cm-sizer > .phx-header[data-layout] + .metadata-container:not(.mod-error) {
+  display: none !important;
+}
+.phx-header:has(+ .metadata-container.mod-error) { display: none; }
+
+.phx-header, .phx-modal {
+  --phx-accent: var(--text-accent);
+  --phx-fill: color-mix(in srgb, var(--interactive-accent) 11%, transparent);
+  --phx-success: color-mix(in srgb, var(--color-green) 72%, var(--text-normal));
+  --phx-soft: color-mix(in srgb, var(--color-green) 12%, transparent);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  color: var(--text-normal);
+  text-align: start;
+}
+.phx-header {
+  position: relative;
+  box-sizing: border-box;
+  container: phx / inline-size;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 0 var(--p-spacing, 1em);
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  user-select: none;
+  cursor: default;
+}
+.phx-header *, .phx-modal * { box-sizing: border-box; }
+.phx-header:empty { margin: 0; }
+:is(.phx-header, .phx-modal) button.phx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+  height: auto;
+  min-width: 0;
+  min-height: 28px;
+  gap: 6px;
+  padding: 3px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-weight: var(--font-normal, 400);
+  color: inherit;
+  cursor: var(--cursor);
+  -webkit-app-region: no-drag;
+}
+:is(.phx-header, .phx-modal) button.phx-btn:hover {
+  background: var(--background-modifier-hover);
+  box-shadow: none;
+}
+:is(.phx-header, .phx-modal) button.phx-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+.phx-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-muted);
+  --icon-size: 14px;
+  --icon-stroke: 1.75px;
+}
+.phx-icon svg.svg-icon { width: 14px; height: 14px; }
+.phx-cut {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.phx-label, .phx-value, .phx-ribbon, .phx-tools, .phx-entry {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.phx-value { max-width: 100%; font-variant-numeric: tabular-nums; }
+.phx-label, .phx-brief, .phx-dim, .phx-raw { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.phx-brief { max-width: 5em; flex-shrink: 0; }
+.phx-tag, .phx-status, .phx-pill, .phx-rest {
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.65;
+  padding: 1px 6px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+}
+.phx-status { font-weight: 550; color: var(--phx-success); background: var(--phx-soft); }
+.phx-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 2px;
+  margin-inline-end: 5px;
+}
+.phx-tag { color: var(--phx-accent); background: var(--phx-fill); }
+.phx-rest { padding-inline: 4px; flex: none; }
+.phx-link { color: var(--phx-accent); }
+.phx-value progress {
+  appearance: none;
+  vertical-align: middle;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  height: 5px;
+  width: 48px;
+  min-width: 12px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--background-modifier-border);
+}
+.phx-value progress::-webkit-progress-bar { background: transparent; }
+.phx-header .phx-value progress::-webkit-progress-value,
+.phx-modal .phx-value progress::-webkit-progress-value { background: var(--phx-success); border-radius: 4px; }
+.phx-percent { color: var(--phx-success); font-weight: 550; white-space: nowrap; }
+.phx-header button.phx-more {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline: 5px;
+  min-height: 28px;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+.phx-header button.phx-cover {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 2px 4px 4px 2px;
+  width: 26px;
+  flex: none;
+  box-shadow: 0 1px 4px var(--background-modifier-box-shadow);
+}
+.phx-header .phx-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 0.72;
+  object-fit: cover;
+  border-radius: 0;
+}
+.phx-ribbon {
+  flex: 1;
+  overflow: hidden;
+  gap: 8px;
+  color: var(--text-muted);
+}
+.phx-ribbon button.phx-compact {
+  flex: 0 0 auto;
+  max-width: min(100%, 17em);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.phx-ribbon .phx-value { max-width: min(15em, 100%); }
+.phx-ribbon .phx-value > .phx-cut { max-width: 12em; }
+.phx-ribbon .phx-value > :is(.phx-tag, .phx-pill) { max-width: 8em; }
+/* 封面不移动或复制原生可编辑标题。无标题时改用行内小图。 */
+.inline-title:has(+ .phx-header.phx-book) { padding-inline-start: 56px; }
+.phx-header.phx-book { padding-inline-start: 56px; }
+.phx-header.phx-book:has(.phx-cover:only-child) { min-height: 26px; }
+.phx-header.phx-book button.phx-cover { position: absolute; inset-inline-start: 0; bottom: 2px; width: 43px; }
+.inline-title:has(+ .phx-header[data-layout="compact"]) { margin-block-end: 6px; }
+
+.phx-header[data-layout="card"] {
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 13px;
+  border-block: 1px solid var(--background-modifier-border);
+}
+.phx-header[data-layout="card"] button.phx-cover { width: 68px; }
+.inline-title:has(+ .phx-header.phx-with-title) { padding-inline-end: 84px; margin-block-end: 13px; }
+.phx-header.phx-with-title button.phx-more {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 12px);
+}
+.phx-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  gap: 10px 15px;
+}
+.phx-grid button.phx-card {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 4px;
+  margin: -2px 0;
+  font-size: var(--font-ui-medium);
+}
+.phx-grid .phx-value { min-height: 22px; }
+.phx-header .phx-wide-value { grid-column: 1/-1; }
+.phx-lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.phx-header.phx-empty { border: none; padding: 0; }
+.phx-header.phx-empty :is(.phx-grid,.phx-ribbon) { display:none; }
+.phx-header.phx-empty button.phx-more { margin-inline-start: 0; }
+.phx-header.phx-native { margin-bottom: var(--size-4-1); color: var(--text-muted); }
+@container phx (max-width: 620px) {
+  .phx-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .phx-header[data-layout="card"] button.phx-cover { width: 54px; }
+  .phx-ribbon { gap: 4px; }
+}
+@container phx (max-width: 470px) {
+  .phx-grid button.phx-card { font-size: var(--font-ui-small); }
+  .phx-header[data-layout="card"] button.phx-cover { width: 44px; }
+  .phx-header[data-layout="card"] button.phx-more {
+    font-size: var(--font-ui-smaller);
+    padding-inline: 3px;
+  }
+  .phx-header .phx-value progress { width: 32px; }
+}
+@container phx (max-width: 285px) {
+  .phx-header .phx-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* 使用宿主模态窗口处理焦点、Esc 和手机底部面板。 */
+.modal.phx-modal { width: min(480px, 94vw); max-height: 82vh; }
+.phx-modal .modal-content { display: flex; flex-direction: column; min-height: 0; }
+.phx-modal .phx-tools { justify-content: space-between; margin-bottom: 8px; }
+.phx-modal .phx-actions { display:flex; align-items:center; min-width:0; gap:8px; }
+.phx-modal .phx-actions button.phx-edit-value { color:var(--phx-accent); padding-inline:8px; }
+.phx-modal .phx-edit-value .phx-icon { color:inherit; }
+.phx-modal .phx-list, .phx-modal .phx-detail { overflow: auto; overscroll-behavior: contain; min-height: 0; }
+.phx-entry { gap: 8px; padding: 3px 0; }
+.phx-entry + .phx-entry { border-top: 1px solid var(--background-modifier-border); }
+.phx-entry button.phx-row {
+  flex: 1;
+  padding: 7px 5px;
+  display: grid;
+  grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  gap: 12px;
+}
+.phx-entry .phx-label { font-size: var(--font-ui-small); }
+.phx-modal button.phx-pin { justify-content: center; width: 30px; height: 30px; flex: none; }
+.phx-modal button.phx-pin[aria-pressed=true] { background: var(--phx-fill); }
+.phx-modal .phx-pin[aria-pressed=true] .phx-icon, .phx-modal button.phx-edit,
+.phx-modal button.phx-jump { color: var(--phx-accent); }
+.phx-detail { user-select: text; -webkit-user-select: text; line-height: 1.8; font-size: var(--font-ui-medium); }
+.phx-detail .phx-picture { display: block; max-width: min(180px, 100%); margin: 12px auto; }
+.phx-modal .phx-preview { display: block; max-width: 100%; max-height: 65vh; object-fit: contain; margin: 0 auto; }
+.phx-raw { overflow-wrap: anywhere; margin-bottom: 10px; }
+.phx-full, .phx-link-row, .phx-link-row a, .phx-link-row button.phx-jump {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin-bottom: 5px;
+}
+.phx-link-row button.phx-jump { display: block; text-decoration: underline; text-underline-offset: 3px; }
+.phx-detail .phx-tag {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 6px 6px 0;
+  padding: 4px 8px;
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .phx-modal button.phx-btn, .phx-header button.phx-btn { min-height: 42px; }
+  .phx-modal button.phx-pin { width: 42px; }
+}
