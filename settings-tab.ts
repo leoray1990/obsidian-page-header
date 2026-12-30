@@ -127,6 +127,19 @@ export class HeaderSettingsTab extends PluginSettingTab {
         ],
       },
       {
+        type: 'group', heading: '性能', cls: 'phx-settings',
+        items: [{
+          name: '加速含日期属性的笔记切换',
+          desc: '切换笔记时，集中更新日期和时间控件。若属性显示异常，关闭后从下次切换起恢复原生处理。',
+          render: setting => {
+            setting.addToggle(toggle => toggle.setValue(opts.fastDateSwitch).onChange(value => {
+              opts.fastDateSwitch = value;
+              this.changed();
+            }));
+          },
+        }],
+      },
+      {
         type: 'group', heading: '显示内容', cls: 'phx-settings',
         items: [
           {

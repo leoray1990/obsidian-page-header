@@ -6,6 +6,7 @@ export interface HeaderSettings {
   priority: string[];
   compactLabels: 'auto' | 'show' | 'hide';
   compactIcons: boolean;
+  fastDateSwitch: boolean;
   iconOverrides: {key:string;icon:string}[];
   showCover: boolean;
   coverKeys: string[];
@@ -73,6 +74,7 @@ export function readSettings(raw: unknown): HeaderSettings {
     priority: keys(data.priority, []),
     compactLabels: data.compactLabels === 'hide' || data.compactLabels === 'show' ? data.compactLabels : 'auto',
     compactIcons: data.compactIcons !== false,
+    fastDateSwitch: data.fastDateSwitch !== false,
     iconOverrides,
     showCover: data.showCover !== false,
     coverKeys: keys(data.coverKeys, ['cover', '封面', 'image']),

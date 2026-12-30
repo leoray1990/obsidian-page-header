@@ -1,5 +1,6 @@
 import { App, type CachedMetadata, getFrontMatterInfo, MarkdownView, Notice, parseYaml, Plugin } from 'obsidian';
 import { replaceProperty } from './frontmatter';
+import { accelerateDates } from './date-refresh';
 import { effectiveCover, HeaderSettings, readSettings } from './config';
 import { type Cover, resolveCover } from './cover';
 import { HeaderSettingsTab } from './settings-tab';
@@ -46,9 +47,11 @@ class NoteHeader {
   private frame = 0;
   private dirty = false;
   private readonly win: Window & typeof globalThis;
+  private readonly restoreDates: () => void;
 
   constructor(private readonly plugin: PageHeader, readonly view: MarkdownView) {
     this.win = view.contentEl.ownerDocument.defaultView ?? window;
+    this.restoreDates = accelerateDates(view, () => plugin.settings.fastDateSwitch);
     this.width = new this.win.ResizeObserver(entries => {
       const entry = entries.find(e => e.target === this.root);
       if (entry && entry.contentRect.width > 0 && this.root?.clientWidth !== this.measured) this.schedule(true,false);
@@ -193,6 +196,7 @@ class NoteHeader {
     this.measured = -1;
   }
   dispose() {
+    this.restoreDates();
     this.structure.disconnect();
     if (this.frame) this.win.cancelAnimationFrame(this.frame);
     this.detach();

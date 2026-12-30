@@ -189,7 +189,10 @@
 .phx-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 按扣除封面和按钮后的宽度排列。窄窗允许较小的列，宽窗保留空列，少量属性也靠左相邻。 */
+  --phx-column-min: clamp(128px, 40%, 160px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--phx-column-min)), 1fr));
+  justify-content: start;
   min-width: 0;
   gap: 10px 15px;
 }
@@ -216,7 +219,7 @@
 .phx-header.phx-empty button.phx-more { margin-inline-start: 0; }
 .phx-header.phx-native { margin-bottom: var(--size-4-1); color: var(--text-muted); }
 @container phx (max-width: 620px) {
-  .phx-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .phx-grid { gap: 10px; }
   .phx-header[data-layout="card"] button.phx-cover { width: 54px; }
   .phx-ribbon { gap: 4px; }
 }
@@ -228,9 +231,6 @@
     padding-inline: 3px;
   }
   .phx-header .phx-value progress { width: 32px; }
-}
-@container phx (max-width: 285px) {
-  .phx-header .phx-grid { grid-template-columns: minmax(0,1fr); }
 }
 
 /* 使用宿主模态窗口处理焦点、Esc 和手机底部面板。 */
